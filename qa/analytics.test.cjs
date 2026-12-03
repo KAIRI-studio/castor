@@ -55,6 +55,12 @@ test('real game visits still send page/open/start events, including queued start
   assert.equal(result.requests.length, 1);
   assert.equal(result.tags.length, 1);
   const names = result.events.filter(args => args[0] === 'event').map(args => args[1]);
+  const config = result.events.find(args => args[0] === 'config')[2];
+  assert.equal(config.send_page_view, false);
+  assert.equal(config.page_location, 'https://kairi-studio.github.io/kuku-collect/');
+  for (const args of result.events.filter(args => /^game_/.test(args[1]))) {
+    assert.equal(args[2].game_id, 'kuku-collect');
+  }
   assert.deepEqual(names, ['page_view', 'game_start', 'game_open', 'game_start']);
   assert.deepEqual(result.writes, []);
 });
