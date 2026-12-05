@@ -1,0 +1,58 @@
+.practice {
+  --accent: #235a52;
+  --tint: #eaf2eb;
+  --rule: #bfcec4;
+}
+.social .practice {
+  --accent: #774a2b;
+  --tint: #f4edde;
+  --rule: #d6c8b1;
+}
+.practice header p { margin: 0 0 1em; color: var(--muted); }
+.practice [hidden] { display: none; }
+.practice-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.practice button { font: inherit; color: var(--ink); cursor: pointer; }
+.practice-nav button {
+  padding: 8px 16px; min-height: 44px; background: white;
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+.practice-nav button[aria-pressed="true"] { background: var(--accent); color: white; font-weight: bold; }
+.practice-card {
+  display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 1.8fr);
+  border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+  margin-bottom: 12px; background: #fff;
+}
+.practice-prompt { padding: clamp(18px,3vw,36px); background: var(--tint); }
+.practice .practice-prompt h3 { margin: 0 0 12px; font-size: 15px; color: var(--accent); }
+.practice .practice-glyph {
+  width: 1.55em; height: 1.55em; display: grid; place-items: center; line-height: 1;
+  font: 500 clamp(46px,6vw,68px)/1.55 "Yu Mincho","Hiragino Mincho ProN",serif;
+  color: #233e37; border: 1px solid var(--rule); background-color: #fffdf6;
+  background-image: linear-gradient(90deg,transparent 49.5%,#dadfd3 50%,transparent 51%),
+                    linear-gradient(transparent 49.5%,#dadfd3 50%,transparent 51%);
+}
+.practice .practice-question { font-size: clamp(18px,2vw,22px); font-weight: bold; line-height: 1.65; margin: 0; }
+.practice-work { padding: clamp(18px,3vw,36px); align-self: center; }
+.practice .practice-instruction { margin: 0 0 10px; font-weight: bold; }
+.practice-choices { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.social .practice-choices { display: grid; }
+.practice-choice, .practice-choices li > span {
+  display: block; width: 100%; text-align: start; background: #fff; border: 1px solid var(--rule);
+  border-radius: 8px; padding: 9px 15px; min-height: 44px; line-height: 1.5;
+}
+.practice-choice:hover { background: var(--tint); }
+.practice-choice[data-state="correct"] { border: 2px solid var(--accent); padding: 8px 14px; background: var(--tint); font-weight: bold; }
+.practice-choice[data-state="retry"] { border-style: dashed; }
+.practice button:focus-visible { outline: 3px solid #305c94; outline-offset: 2px; }
+.practice .practice-feedback { font-size: 15px; margin: 12px 0 0; }
+.practice .practice-feedback:empty { margin: 0; }
+.practice .practice-answer { margin-top: 12px; }
+.practice .practice-answer p { margin: 6px 0 0; }
+.practice-answer summary { cursor: pointer; color: var(--accent); font-weight: bold; }
+@media(max-width:650px){
+  .practice-card { grid-template-columns: 1fr; }
+  .japanese .practice-prompt { display: flex; align-items: center; gap: 18px; }
+  .japanese .practice-prompt h3 { margin: 0; }
+  .japanese .practice-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .practice-nav button { padding-inline: 12px; }
+}
