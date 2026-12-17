@@ -34,10 +34,13 @@
     const isGameEvent = name === 'game_open' || name === 'game_start';
     const gameId = gameIds.has(suppliedId) ? suppliedId : isGameEvent && gameIds.has(site) ? site : null;
     if (excluded || !allowed.has(name)) return;
-    if (!ready) { if (queue.length < 20) queue.push({name: name, game_id: gameId}); return; }
+    const mode = name === 'game_start' && gameId === 'sengoku-yokai'
+      && ['battle', 'retry', 'quiz', 'review'].includes(details?.game_mode) ? details.game_mode : null;
+    if (!ready) { if (queue.length < 20) queue.push({name: name, game_id: gameId, game_mode: mode}); return; }
     if (id) {
       const params = {send_to: id, castor_site: site, transport_type: 'beacon'};
       if (gameId) params.game_id = gameId;
+      if (mode) params.game_mode = mode;
       if (family) params.castor_family_slot = family;
       window.gtag('event', name, params);
     }

@@ -11,3 +11,12 @@ Family exclusion: open each site with `?analytics-exclude=1` in the same browser
 Past visits cannot be reconstructed. Realtime receipt and private report access must be verified after activation; preparation alone does not establish data collection.
 
 Embedded game showcases and URLs with preview-* or screen-review parameters are excluded before loading GA4 or changing the family exclusion setting. Their game_open and game_start events are ignored. These exclusions apply to future collection; historical counts are unchanged.
+
+## Pending release — Sengoku counting
+
+From deployment, game_start for sengoku-yokai distinguishes the game_mode values
+battle (including the next stage), retry (a fresh attempt), quiz and review.
+Resuming a paused battle or reopening an unfinished quiz does not start a new one.
+Compare historical battle entries with battle only. The about page uses castor
+page_view and the same exclusion rules. Verify the deployment date and GA4 reporting
+configuration before interpreting a change in totals.

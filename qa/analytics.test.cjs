@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname + '/../analytics.js', 'utf8');
 
-async function visit({search = '', embedded = false, excluded = false, privacy = false} = {}) {
+async function visit({site = 'kuku-collect', mode, search = '', embedded = false, excluded = false, privacy = false} = {}) {
   const requests = [], tags = [], writes = [], handlers = {};
   const window = {};
   window.self = window;
@@ -19,7 +19,7 @@ async function visit({search = '', embedded = false, excluded = false, privacy =
       removeItem: (...args) => writes.push(args),
     },
     document: {
-      currentScript: {dataset: {site: 'kuku-collect'}}, title: '九九コレクト', referrer: '',
+      currentScript: {dataset: {site}}, title: '九九コレクト', referrer: '',
       addEventListener: (name, fn) => { handlers[name] = fn; },
       createElement: () => ({}), head: {appendChild: tag => tags.push(tag)},
     },
@@ -29,9 +29,9 @@ async function visit({search = '', embedded = false, excluded = false, privacy =
     },
   };
   vm.runInNewContext(source, context);
-  window.castorAnalytics.event('game_start');
+  window.castorAnalytics.event('game_start', {game_mode:mode});
   await new Promise(resolve => setImmediate(resolve));
-  window.castorAnalytics.event('game_start');
+  window.castorAnalytics.event('game_start', {game_mode:mode});
   const events = Array.from(window.dataLayer || [], args => Array.from(args));
   return {requests, tags, writes, events};
 }
@@ -72,4 +72,13 @@ test('family exclusion and browser privacy still prevent tracking', async () => 
     assert.deepEqual(result.tags, []);
     assert.deepEqual(result.events, []);
   }
+});
+
+test('only known battle and quiz modes reach queued and live Sengoku events',async()=>{
+ for(const mode of ['battle','retry','quiz','review','unknown']){
+  const {events}=await visit({site:'sengoku-yokai',mode});
+  const starts=events.filter(e=>e[1]==='game_start');
+  assert.equal(starts.length,2);
+  for(const event of starts)assert.equal(event[2].game_mode,mode==='unknown'?undefined:mode);
+ }
 });
