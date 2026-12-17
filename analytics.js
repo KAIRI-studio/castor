@@ -28,7 +28,7 @@
   } catch (_) { excluded = query.get('analytics-exclude') === '1'; }
   let id = '', ready = false, queue = [];
   const allowed = new Set(['game_start', 'game_open', 'select_game', 'view_game_guide']);
-  const gameIds = new Set(['kuku-collect', 'kanji-quest', 'cactus-factory', 'sengoku-yokai', 'abc-renshu', 'typing-kitchen']);
+  const gameIds = new Set(['kuku-collect', 'kanji-quest', 'cactus-factory', 'sengoku-yokai', 'abc-renshu', 'typing-kitchen', 'prefecture-quest']);
   function event(name, details) {
     const suppliedId = details && details.game_id;
     const isGameEvent = name === 'game_open' || name === 'game_start';
@@ -50,10 +50,11 @@
     let url;
     try { url = new URL(link.href, location.href); } catch (_) { return; }
     if (url.origin !== 'https://kairi-studio.github.io') return;
-    const game = url.pathname.match(/^\/(kuku-collect|kanji-quest|cactus-factory|sengoku-yokai|abc-renshu|typing-kitchen)\/(?:index\.html)?$/);
+    const game = url.pathname.match(/^\/(kuku-collect|kanji-quest|cactus-factory|sengoku-yokai|abc-renshu|typing-kitchen|prefecture-quest)\/(?:index\.html)?$/);
     const guide = url.pathname.match(/^\/castor\/(kuku-collect|kanji-quest|cactus-factory|sengoku-yokai|abc-renshu|typing-kitchen)\.html$/);
     if (game) event('select_game', {game_id: game[1]});
     else if (guide) event('view_game_guide', {game_id: guide[1]});
+    else if (url.pathname === '/prefecture-quest/guide.html') event('view_game_guide', {game_id: 'prefecture-quest'});
   });
 
   if (excluded || !site || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
